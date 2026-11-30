@@ -1,0 +1,44 @@
+# Ambiente local completo para testar as imagens antes do push
+# Uso: docker compose up --build   ->  front: http://localhost:8080  | api: http://localhost:3001
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: books_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d books_db"]
+      interval: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    image: hgdcghsvf/lendomais-backend:latest
+    environment:
+      PORT: 3001
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/books_db
+      DB_SSL: "false"
+    ports:
+      - "3001:3001"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    image: hgdcghsvf/lendomais-frontend:latest
+    environment:
+      PORT: 80
+      VITE_API_URL: http://localhost:3001/api
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:

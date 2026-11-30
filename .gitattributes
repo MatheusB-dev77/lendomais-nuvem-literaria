@@ -1,0 +1,4 @@
+# Garante LF nos scripts shell (CRLF do Windows quebra o entrypoint no Linux)
+*.sh text eol=lf
+*.template text eol=lf
+Dockerfile text eol=lf
