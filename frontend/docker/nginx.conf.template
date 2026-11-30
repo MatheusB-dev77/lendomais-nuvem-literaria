@@ -1,0 +1,28 @@
+server {
+    # O Render define a variável PORT (padrão 10000); localmente usamos 80
+    listen ${PORT};
+    server_name _;
+
+    root /usr/share/nginx/html;
+    index index.html;
+
+    gzip on;
+    gzip_types text/plain text/css application/javascript application/json image/svg+xml;
+
+    # env-config.js nunca deve ficar em cache (muda a cada deploy)
+    location = /env-config.js {
+        add_header Cache-Control "no-store";
+        try_files $uri =404;
+    }
+
+    # Arquivos com hash gerados pelo Vite podem ficar em cache por muito tempo
+    location /assets/ {
+        add_header Cache-Control "public, max-age=31536000, immutable";
+        try_files $uri =404;
+    }
+
+    # Fallback de SPA: qualquer rota desconhecida devolve o index.html
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}
