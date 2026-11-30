@@ -14,8 +14,8 @@ Deploy da plataforma **LendoMais** (catálogo de livros) usando **Docker → Doc
 |---|---|
 | Docker Hub — Frontend | https://hub.docker.com/r/hgdcghsvf/lendomais-frontend |
 | Docker Hub — Backend | https://hub.docker.com/r/hgdcghsvf/lendomais-backend |
-| Frontend no Render | `https://SEU-FRONTEND.onrender.com` |
-| API no Render (URL base) | `https://SEU-BACKEND.onrender.com/api/books` |
+| Frontend no Render | https://lendomais-frontend-dg9p.onrender.com |
+| API no Render (URL base) | https://lendomais-backend-fcg5.onrender.com/api/books |
 | Repositório GitHub | https://github.com/MatheusB-dev77/lendomais-nuvem-literaria |
 
 ## 🧠 Maior desafio técnico
@@ -104,7 +104,7 @@ docker push hgdcghsvf/lendomais-frontend:latest
    - `DATABASE_URL` = Internal Database URL do passo 3
    - `CORS_ORIGIN` = (deixe vazio por enquanto; preencha depois do passo 5)
 5. Health Check Path: `/health`.
-6. Teste: `https://SEU-BACKEND.onrender.com/api/books` → deve retornar `[]`.
+6. Teste: https://lendomais-backend-fcg5.onrender.com/api/books → deve retornar `[]`.
 
 ### 5. Frontend no Render
 
@@ -112,7 +112,7 @@ docker push hgdcghsvf/lendomais-frontend:latest
 2. Image URL: `docker.io/hgdcghsvf/lendomais-frontend:latest`.
 3. Environment:
    - `VITE_API_URL` = `https://SEU-BACKEND.onrender.com/api`
-4. Abra `https://SEU-FRONTEND.onrender.com` e cadastre um livro.
+4. Abra https://lendomais-frontend-dg9p.onrender.com e cadastre um livro.
 
 ### 6. Fechar o CORS
 
